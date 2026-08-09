@@ -1,0 +1,8 @@
+﻿data/train/
+data/val/
+data_binary/
+model/checkpoint*.pt
+model/labels*.json
+__pycache__/
+*.pyc
+.DS_Store
