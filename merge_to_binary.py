@@ -62,5 +62,4 @@ if __name__ == "__main__":
     merge_split("train")
     merge_split("val")
     print(f"\n合并完成，二分类数据已生成在: {DST_ROOT}")
-    print("接下来用这份数据重新训练，把 model/train.py 里的 DATA_ROOT 指向 data_binary 即可"
-          "（已经在train.py里加了开关，见下方说明）。")
+    print("接下来用这份数据训练二分类模型：python3 model/train.py binary")

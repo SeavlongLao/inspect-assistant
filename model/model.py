@@ -3,7 +3,7 @@ import torchvision.models as tv_models
 
 
 class DefectCNN(nn.Module):
-    """一个简单的从零训练CNN，对应Day1课程里的卷积神经网络基础内容。
+    """一个简单的从零训练的CNN。
 
     没有使用任何预训练权重，完全离线可训练。
     仅在没有网络下载预训练权重时作为兜底方案使用——

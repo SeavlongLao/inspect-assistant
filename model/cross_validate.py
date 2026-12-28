@@ -12,9 +12,8 @@ K折交叉验证：比"只分一次train/val"更可信的评估方式，
     python3 cross_validate.py binary     # 二分类模式, 5折
     python3 cross_validate.py binary 10  # 二分类模式, 10折
 
-注意：这个脚本只用来评估模型的"真实准确率区间"，跑完之后正式部署/演示用的模型
-仍然用 train.py 训练（用全部train+val数据训练一次，数据用得更充分），
-cross_validate.py 不会生成 checkpoint 文件。
+注意：这个脚本只用于评估，不会生成 checkpoint 文件。
+演示用的模型由 train.py 训练（用train训练，按val准确率保存最佳模型）。
 """
 import os
 import sys
@@ -126,7 +125,7 @@ def run_cv(mode="fine", k=5, epochs=15, batch_size=16, lr=1e-3, use_pretrained=T
     std_acc = float(np.std(fold_accs))
     print("-" * 40)
     print(f"{k}折交叉验证结果: 平均准确率 = {mean_acc:.3f} ± {std_acc:.3f}")
-    print("（这个区间比单次train/val划分的结果更可信，可以直接写进报告/答辩PPT）")
+    print("（均值 ± 标准差，比单次train/val划分的结果更稳定）")
     return mean_acc, std_acc
 
 

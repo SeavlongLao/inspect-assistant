@@ -2,10 +2,9 @@
 简化版RAG检索模块。
 
 这里用 TF-IDF + 余弦相似度 做检索，完全离线可运行，不依赖下载任何
-embedding模型，适合课程演示环境。
+embedding模型。
 
-如果你在自己电脑上跑（有网络下载权限），想更贴近Day4课件里
-"基于LangChain的RAG实践"，可以把这个模块换成：
+如果需要语义检索，可以把这个模块换成向量检索，例如：
     from langchain_community.embeddings import HuggingFaceEmbeddings
     from langchain_community.vectorstores import FAISS
 用真正的语义向量检索替换掉TF-IDF，接口（retrieve函数的输入输出）保持一致即可，

@@ -89,8 +89,8 @@ def main(mvtec_category_root):
             count += 1
         print(f"  [train/good 额外补充 -> normal] +{count} 张")
 
-    print("\n整理完成！现在 data/train 和 data/val 下已经是真实照片。")
-    print("下一步：删掉原来我生成的合成图片（如果还没删的话），然后重新跑：")
+    print("\n整理完成！图片已导入 data/train 和 data/val。")
+    print("下一步：如果目录中还有合成演示图片，请先删除，然后重新训练：")
     print("  cd model && python train.py")
     print("\n注意：如果类别数量/名字变了，记得同步更新 rag/policies.json 和")
     print("pipeline.py 里的 LABEL_CN 字典，让规则和展示名称跟新类别对应上。")
